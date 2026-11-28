@@ -67,6 +67,12 @@ public final class GuiSmokeTest {
             }
             if (stage == 1) {
                 if (++ticks < 40) return;
+                if (Boolean.getBoolean("quarryplus.frameSmokeTest")) {
+                    var world = mc.getIntegratedServer().getWorld(0);
+                    worldTask = mc.getIntegratedServer().addScheduledTask(() -> ChunkDestroyerFrameSmokeChecks.verify(world));
+                    stage = 6;
+                    return;
+                }
                 if (Boolean.getBoolean("quarryplus.profileMachines")) {
                     var world = mc.getIntegratedServer().getWorld(0);
                     worldTask = mc.getIntegratedServer().addScheduledTask(() -> MachineProfile.run(world));

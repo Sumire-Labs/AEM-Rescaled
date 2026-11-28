@@ -218,6 +218,11 @@ public abstract class APowerTile extends APacketTile implements ITickable, IEner
             this.got += ret;
     }
 
+    /** Queue a creative module refill, bounded by capacity and energy already pending this tick. */
+    public final void receiveCreativeModuleEnergy() {
+        getEnergy(Long.MAX_VALUE, true, true);
+    }
+
     public final long getStoredEnergy() {
         return this.all;
     }

@@ -12,11 +12,10 @@ class FuelModule(mode: FuelModule.Mode) extends IModule {
     */
   override protected def action(when: IModule.CalledWhen): IModule.Result = when match {
     case IModule.Tick(tile) =>
-      val rf = mode match {
-        case FuelModule.Normal => FuelModule.RFInTick
-        case FuelModule.Creative => Int.MaxValue
+      mode match {
+        case FuelModule.Normal => tile.receiveEnergy(FuelModule.RFInTick, false)
+        case FuelModule.Creative => tile.receiveCreativeModuleEnergy()
       }
-      tile.receiveEnergy(rf, false)
       IModule.Done
     case _ => IModule.NoAction
   }

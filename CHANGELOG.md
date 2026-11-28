@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix the Creative Fuel Module being limited by a machine's energy input rate, causing large Chunk Destroyer frames to slow to a crawl after the initial charge ran out, especially with Repeat Tick Modules.
+
 ## [12.7.6] - 2026-11-15
 
 ### Changed
