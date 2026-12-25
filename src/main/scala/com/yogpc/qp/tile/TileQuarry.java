@@ -175,7 +175,7 @@ public class TileQuarry extends TileBasic implements IDebugSender, IChunkLoadTil
                 }
                 if (!isBreakableBlock(target, b, blockHardness))
                     return false;
-                this.coolFillerMode = scala.Int.unbox(Config.content().tickDelay().apply(getSymbol()));
+                this.coolFillerMode = scala.runtime.BoxesRunTime.unboxToInt(Config.content().tickDelay().apply(getSymbol()));
                 if (b.getBlock() == QuarryPlusI.blockFrame() && !b.getValue(BlockFrame.DAMMING)) {
                     return Stream.of(
                         this.targetX == this.xMin || this.targetX == this.xMax,
@@ -205,7 +205,7 @@ public class TileQuarry extends TileBasic implements IDebugSender, IChunkLoadTil
                         return false;
                     }
                     setNow(NOT_NEED_BREAK);
-                    this.coolFillerMode = scala.Int.unbox(Config.content().tickDelay().apply(getSymbol()));
+                    this.coolFillerMode = scala.runtime.BoxesRunTime.unboxToInt(Config.content().tickDelay().apply(getSymbol()));
                     G_renew_powerConfigure();
                     initTargetPos();
                     this.addX = this.addZ = this.dug = true;
@@ -487,7 +487,7 @@ public class TileQuarry extends TileBasic implements IDebugSender, IChunkLoadTil
 
     private boolean S_moveHead() {
         final double maxDistance = Math.sqrt((targetX - preX) * (targetX - preX) + (targetY - preY) * (targetY - preY) + (targetZ - preZ) * (targetZ - preZ))
-            / ((double) scala.Int.unbox(Config.content().tickDelay().apply(getSymbol())) + 1);
+            / ((double) scala.runtime.BoxesRunTime.unboxToInt(Config.content().tickDelay().apply(getSymbol())) + 1);
         final double x = this.targetX - this.headPosX;
         final double y = this.targetY + 1 - this.headPosY;
         final double z = this.targetZ - this.headPosZ;
@@ -547,7 +547,7 @@ public class TileQuarry extends TileBasic implements IDebugSender, IChunkLoadTil
         if (this.yMax == Integer.MIN_VALUE && !getWorld().isRemote)
             S_createBox();
         setNow(Config.content().disableFillerMode() ? MAKE_FRAME : NOT_NEED_BREAK);
-        this.coolFillerMode = scala.Int.unbox(Config.content().tickDelay().apply(getSymbol()));
+        this.coolFillerMode = scala.runtime.BoxesRunTime.unboxToInt(Config.content().tickDelay().apply(getSymbol()));
         G_renew_powerConfigure();
         if (!getWorld().isRemote) {
             S_setFirstPos();
