@@ -4,6 +4,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [12.7.8] - 2026-12-25
+
 ### Fixed
 
 - Fix the server crashing when a Solid Fuel Quarry or an Old Quarry Plus starts mining, and their setup being cut short when placed.
